@@ -1,6 +1,6 @@
 ---
 title: TLS Encrypted Client Hello
-abbrev: TLS Encrypted Client Hello
+abbrev: ECH
 docname: draft-ietf-tls-esni-latest
 category: std
 
@@ -41,9 +41,19 @@ author:
 
 normative:
   RFC2119:
+    title: Key words for use in RFCs to Indicate Requirement Levels
+  RFC8174:
+    title: Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words
   RFC7918:
+    title: Transport Layer Security (TLS) False Start
+  RFC9460:
+    title: Service Binding and Parameter Specification (SVCB) and HTTPS RRs for DNS
+  I-D.ietf-tls-svcb-ech:
+    title: Bootstrapping TLS Encrypted ClientHello with DNS Service Bindings
 
 informative:
+  I-D.kazuho-protected-sni:
+    title: "TLS Extensions for Protecting SNI"
   WHATWG-IPV4:
    title: "URL Living Standard - IPv4 Parser"
    target: https://url.spec.whatwg.org/#concept-ipv4-parser
@@ -77,8 +87,8 @@ Although TLS 1.3 {{!RFC8446}} encrypts most of the handshake, including the
 server certificate, there are several ways in which an on-path attacker can
 learn private information about the connection. The plaintext Server Name
 Indication (SNI) extension in ClientHello messages, which leaks the target
-domain for a given connection, is perhaps the most sensitive information
-left unencrypted in TLS 1.3.
+domain for a given connection, is one of the most sensitive pieces of
+information left unencrypted in TLS 1.3.
 
 This document specifies a new TLS extension, called Encrypted Client Hello
 (ECH), that allows clients to encrypt their ClientHello to the TLS server.
@@ -86,11 +96,11 @@ This protects the SNI and other potentially sensitive fields, such as the
 Application Layer Protocol Negotiation (ALPN)
 list {{?RFC7301}}. Co-located servers with consistent externally visible TLS
 configurations and behavior, including supported versions and cipher suites and
-how they respond to incoming client connections, form an anonymity set. (Note
+how they respond to incoming client connections, form an anonymity set. Note
 that implementation-specific choices, such as extension ordering within TLS
 messages or division of data into record-layer boundaries, can result in
 different externally visible behavior, even for servers with consistent TLS
-configurations.) Usage of this mechanism reveals that a client is connecting
+configurations. Usage of this mechanism reveals that a client is connecting
 to a particular service provider, but does not reveal which server from the
 anonymity set terminates the connection. Deployment implications of this
 feature are discussed in {{deployment}}.
@@ -115,11 +125,11 @@ newer versions of the TLS and DTLS protocols.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD",
 "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this
-document are to be interpreted as described in BCP 14 {{RFC2119}} {{!RFC8174}}
+document are to be interpreted as described in BCP 14 {{!RFC2119}} {{!RFC8174}}
 when, and only when, they appear in all capitals, as shown here. All TLS
 notation comes from {{RFC8446, Section 3}}.
 
-# Overview
+# Protocol Overview
 
 This protocol is designed to operate in one of two topologies illustrated below,
 which we call "Shared Mode" and "Split Mode". These modes are described in the
@@ -484,7 +494,7 @@ into a EncodedClientHelloInner structure, defined below:
 The `client_hello` field is computed by first making a copy of ClientHelloInner
 and setting the `legacy_session_id` field to the empty string. In TLS, this
 field uses the ClientHello structure defined in {{Section 4.1.2 of RFC8446}}.
-In DTLS, it uses the ClientHello structured defined in
+In DTLS, it uses the ClientHello structure defined in
 {{Section 5.3 of RFC9147}}. This does not include Handshake structure's
 four-byte header in TLS, nor twelve-byte header in DTLS. The `zeros` field MUST
 be all zeroes of length `length_of_padding` (see {{padding}}).
@@ -620,13 +630,13 @@ ClientHello, with the exception of the following rules:
 1. If it compressed any extensions in EncodedClientHelloInner, it MUST copy the
    corresponding extensions from ClientHelloInner. The copied extensions
    additionally MUST be in the same relative order as in ClientHelloInner.
-1. It MUST copy the legacy\_session\_id field from ClientHelloInner. This
+1. It MUST copy the legacy_session_id field from ClientHelloInner. This
    allows the server to echo the correct session ID for TLS 1.3's compatibility
    mode (see {{Appendix D.4 of RFC8446}}) when ECH is negotiated. Note that
    compatibility mode is not used in DTLS 1.3, but following this rule will
    produce the correct results for both TLS 1.3 and DTLS 1.3.
 1. It MAY copy any other field from the ClientHelloInner except
-   ClientHelloInner.random. Instead, It MUST generate a fresh
+   ClientHelloInner.random. Instead, it MUST generate a fresh
    ClientHelloOuter.random using a secure random number generator. (See
    {{flow-client-reaction}}.)
 1. It SHOULD place the value of `ECHConfig.contents.public_name` in the
@@ -1061,8 +1071,8 @@ which receives a `ClientHello` with `ECHClientHello.type` of `outer`
 MUST abort with an "illegal_parameter" alert.
 
 In shared mode, a server plays both roles, first decrypting the
-`ClientHelloOuter` and then using the contents of the
-`ClientHelloInner`.  A shared mode server which receives a
+`ClientHelloOuter` and then using the `ClientHelloInner`.
+A shared mode server which receives a
 `ClientHello` with `ECHClientHello.type` of `inner` MUST abort with an
 "illegal_parameter" alert, because such a `ClientHello` should never
 be received directly from the network.
@@ -1582,7 +1592,7 @@ client previously connected to and which is within the same anonymity set.
 {{Section 4.2.2 of RFC8446}} defines a cookie value that servers may send in
 HelloRetryRequest for clients to echo in the second ClientHello. While ECH
 encrypts the cookie in the second ClientHelloInner, the backend server's
-HelloRetryRequest is unencrypted.This means differences in cookies between
+HelloRetryRequest is unencrypted. This means differences in cookies between
 backend servers, such as lengths or cleartext components, may leak information
 about the server identity.
 
@@ -1679,7 +1689,7 @@ GREASE ECH. This specification aims to provide a baseline security level that
 most deployments can achieve easily, while providing implementations enough
 flexibility to achieve stronger security where possible. Minimally, real ECH is
 designed to be indifferentiable from GREASE ECH for passive adversaries with
-following capabilities:
+the following capabilities:
 
 1. The attacker does not know the ECHConfigList used by the server.
 1. The attacker keeps per-connection state only. In particular, it does not
@@ -1922,7 +1932,7 @@ or may be much larger than the incoming packet:
   ClientHelloInner by including a large extension in ClientHelloOuter,
   of length L, and an OuterExtensions list referencing N copies of that
   extension. The client-facing server would then use O(N\*L) memory in
-  response to O(N+L) bandwidth from the client. In split-mode, an
+  response to O(N+L) bandwidth from the client. In Split Mode, an
   O(N\*L) sized packet would then be transmitted to the
   backend server.
 
@@ -1980,7 +1990,7 @@ Notes:
 New entries in the "ECHConfig Extension" registry are subject to the
 Specification Required registration policy ({{!RFC8126, Section
 4.6}}), with the policies described in {{!RFC8447, Section 17}}. IANA
-[shall add/has added] the following note to the TLS ECHConfig Extension
+shall add the following note to the TLS ECHConfig Extension
 registry:
 
    Note:  The role of the designated expert is described in RFC 8447.
