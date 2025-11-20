@@ -160,7 +160,7 @@ Client <----------------------------->|                     |
 
 In Split Mode, the provider is not the origin server for private domains.
 Rather, the DNS records for private domains point to the provider, and the
-provider's server relays the connection back to the origin server, who
+provider's server relays the connection back to the origin server, which
 terminates the TLS connection with the client. Importantly, the service provider
 does not have access to the plaintext of the connection beyond the unencrypted
 portions of the handshake.
@@ -472,7 +472,7 @@ the server. (See {{alerts}}.)
 ## Encoding the ClientHelloInner {#encoding-inner}
 
 Before encrypting, the client pads and optionally compresses ClientHelloInner
-into a EncodedClientHelloInner structure, defined below:
+into an EncodedClientHelloInner structure, defined below:
 
 ~~~
     struct {
@@ -910,7 +910,7 @@ ECH then authenticate the connection with the public name, as follows:
 In verifying the client-facing server certificate, the client MUST
 interpret the public name as a DNS-based reference identity
 {{!RFC6125}}. Clients that incorporate DNS names and IP addresses into
-the same syntax (e.g. {{Section 7.4 of ?RFC3986}} and {{WHATWG-IPV4}})
+the same syntax (e.g., {{Section 7.4 of ?RFC3986}} and {{WHATWG-IPV4}})
 MUST reject names that would be interpreted as IPv4 addresses.
 Clients that enforce this by checking ECHConfig.contents.public_name
 do not need to repeat the check when processing ECH rejection.
@@ -933,9 +933,9 @@ defined in {{Section 2.3.1 of !RFC5890}}, where:
 * all labels are at most 63 octets.
 
 Clients additionally SHOULD ignore the structure if the final LDH
-label either consists of all ASCII digits (i.e. '0' through '9') or is
+label either consists of all ASCII digits (i.e., '0' through '9') or is
 "0x" or "0X" followed by some, possibly empty, sequence of ASCII
-hexadecimal digits (i.e. '0' through '9', 'a' through 'f', and 'A'
+hexadecimal digits (i.e., '0' through '9', 'a' through 'f', and 'A'
 through 'F'). This avoids public_name values that may be interpreted
 as IPv4 literals.
 
@@ -1021,7 +1021,7 @@ which will never be registered. These can be used by servers to
 {{?RFC8701}}. This helps ensure clients process ECH extensions
 correctly. When constructing ECH configurations, servers SHOULD
 randomly select from reserved values with the high-order bit
-clear. Correctly-implemented client will ignore those extensions.
+clear. Correctly-implemented clients will ignore those extensions.
 
 The reserved values with the high-order bit set are mandatory, as
 defined in {{config-extensions}}. Servers SHOULD randomly select from
@@ -1044,7 +1044,7 @@ message.  This can be accomplished in several ways, including:
 # Server Behavior {#server-behavior}
 
 As described in {{topologies}}, servers can play two roles, either as
-the client-facing server or as the back-end server.
+the client-facing server or as the backend server.
 Depending on the server role, the `ECHClientHello` will be different:
 
 * A client-facing server expects a `ECHClientHello.type` of `outer`, and
@@ -1582,7 +1582,7 @@ client previously connected to and which is within the same anonymity set.
 {{Section 4.2.2 of RFC8446}} defines a cookie value that servers may send in
 HelloRetryRequest for clients to echo in the second ClientHello. While ECH
 encrypts the cookie in the second ClientHelloInner, the backend server's
-HelloRetryRequest is unencrypted.This means differences in cookies between
+HelloRetryRequest is unencrypted. This means differences in cookies between
 backend servers, such as lengths or cleartext components, may leak information
 about the server identity.
 
@@ -2085,7 +2085,7 @@ Issue and pull request numbers are listed with a leading octothorp.
 - Refactor overview, client implementation, and middlebox
   sections (#480, #478, #475, #508)
 
-- Editorial iprovements (#485, #488, #490, #495, #496, #499, #500,
+- Editorial improvements (#485, #488, #490, #495, #496, #499, #500,
   #501, #504, #505, #507, #510, #511)
 
 ## Since draft-ietf-tls-esni-11
