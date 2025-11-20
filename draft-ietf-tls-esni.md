@@ -1939,7 +1939,7 @@ requirements are detailed in {{encoding-inner}}.
 
 ## Update of the TLS ExtensionType Registry
 
-IANA is requested to create the following entries in the existing registry for
+IANA has created the following entries in the existing registry for
 ExtensionType (defined in {{!RFC8446}}):
 
 1. encrypted_client_hello(0xfe0d), with "TLS 1.3" column values set to
@@ -1951,13 +1951,13 @@ ExtensionType (defined in {{!RFC8446}}):
 
 ## Update of the TLS Alert Registry {#alerts}
 
-IANA is requested to create an entry, ech_required(121) in the existing registry
+IANA has created an entry, ech_required(121), in the existing registry
 for Alerts (defined in {{!RFC8446}}), with the "DTLS-OK" column set to
 "Y".
 
 ## ECH Configuration Extension Registry {#config-extensions-iana}
 
-IANA is requested to create a new "ECHConfig Extension" registry in a new
+IANA has created a new "ECHConfig Extension" registry in a new
 "TLS Encrypted Client Hello (ECH) Configuration Extensions" page. New
 registrations need to list the following attributes:
 
@@ -1984,7 +1984,7 @@ Notes:
 New entries in the "ECHConfig Extension" registry are subject to the
 Specification Required registration policy ({{Section 4.6 of !RFC8126}}),
 with the policies described in {{Section 17 of !RFC8447}}. IANA
-[shall add/has added] the following note to the TLS ECHConfig Extension
+has added the following note to the TLS ECHConfig Extension
 registry:
 
    Note:  The role of the designated expert is described in RFC 8447.
@@ -2050,92 +2050,3 @@ is a much more limited mechanism because it depends on the DNS for the
 protection of the ECH key. Richard Barnes, Christian Huitema, Patrick McManus,
 Matthew Prince, Nick Sullivan, Martin Thomson, and David Benjamin also provided
 important ideas and contributions.
-
-# Change Log
-
-> **RFC Editor's Note:** Please remove this section prior to publication of a
-> final version of this document.
-
-Issue and pull request numbers are listed with a leading octothorp.
-
-## Since draft-ietf-tls-esni-16
-
-- Keep-alive
-
-## Since draft-ietf-tls-esni-15
-
-- Add CCS2022 reference and summary (#539)
-
-## Since draft-ietf-tls-esni-14
-
-- Keep-alive
-
-## Since draft-ietf-tls-esni-13
-
-- Editorial improvements
-
-## Since draft-ietf-tls-esni-12
-
-- Abort on duplicate OuterExtensions (#514)
-
-- Improve EncodedClientHelloInner definition (#503)
-
-- Clarify retry configuration usage (#498)
-
-- Expand on config_id generation implications (#491)
-
-- Server-side acceptance signal extension GREASE (#481)
-
-- Refactor overview, client implementation, and middlebox
-  sections (#480, #478, #475, #508)
-
-- Editorial improvements (#485, #488, #490, #495, #496, #499, #500,
-  #501, #504, #505, #507, #510, #511)
-
-## Since draft-ietf-tls-esni-11
-
-- Move ClientHello padding to the encoding (#443)
-
-- Align codepoints (#464)
-
-- Relax OuterExtensions checks for alignment with RFC8446 (#467)
-
-- Clarify HRR acceptance and rejection logic (#470)
-
-- Editorial improvements (#468, #465, #462, #461)
-
-## Since draft-ietf-tls-esni-10
-
-- Make HRR confirmation and ECH acceptance explicit (#422, #423)
-
-- Relax computation of the acceptance signal (#420, #449)
-
-- Simplify ClientHelloOuterAAD generation (#438, #442)
-
-- Allow empty enc in ECHClientHello (#444)
-
-- Authenticate ECHClientHello extensions position in ClientHelloOuterAAD (#410)
-
-- Allow clients to send a dummy PSK and early_data in ClientHelloOuter when
-  applicable (#414, #415)
-
-- Compress ECHConfigContents (#409)
-
-- Validate ECHConfig.contents.public_name (#413, #456)
-
-- Validate ClientHelloInner contents (#411)
-
-- Note split-mode challenges for HRR (#418)
-
-- Editorial improvements (#428, #432, #439, #445, #458, #455)
-
-## Since draft-ietf-tls-esni-09
-
-- Finalize HPKE dependency (#390)
-
-- Move from client-computed to server-chosen, one-byte config
-  identifier (#376, #381)
-
-- Rename ECHConfigs to ECHConfigList (#391)
-
-- Clarify some security and privacy properties (#385, #383)
