@@ -125,7 +125,7 @@ This protocol is designed to operate in one of two topologies illustrated below,
 which we call "Shared Mode" and "Split Mode". These modes are described in the
 following section.
 
-## Topologies
+## Topologies {#topologies}
 
 ~~~~
                 +---------------------+
