@@ -52,7 +52,7 @@ informative:
     title: "A Symbolic Analysis of Privacy for TLS 1.3 with Encrypted Client Hello"
     target: https://www.cs.ox.ac.uk/people/vincent.cheval/publis/BCW-ccs22.pdf
     date: November 2022
-    authors:
+    author:
       -
         ins: K. Bhargavan
         org: Inria
@@ -125,7 +125,7 @@ This protocol is designed to operate in one of two topologies illustrated below,
 which we call "Shared Mode" and "Split Mode". These modes are described in the
 following section.
 
-## Topologies
+## Topologies {#topologies}
 
 ~~~~
                 +---------------------+
@@ -160,7 +160,7 @@ Client <----------------------------->|                     |
 
 In Split Mode, the provider is not the origin server for private domains.
 Rather, the DNS records for private domains point to the provider, and the
-provider's server relays the connection back to the origin server, who
+provider's server relays the connection back to the origin server, which
 terminates the TLS connection with the client. Importantly, the service provider
 does not have access to the plaintext of the connection beyond the unencrypted
 portions of the handshake.
@@ -472,7 +472,7 @@ the server. (See {{alerts}}.)
 ## Encoding the ClientHelloInner {#encoding-inner}
 
 Before encrypting, the client pads and optionally compresses ClientHelloInner
-into a EncodedClientHelloInner structure, defined below:
+into an EncodedClientHelloInner structure, defined below:
 
 ~~~
     struct {
@@ -626,7 +626,7 @@ ClientHello, with the exception of the following rules:
    compatibility mode is not used in DTLS 1.3, but following this rule will
    produce the correct results for both TLS 1.3 and DTLS 1.3.
 1. It MAY copy any other field from the ClientHelloInner except
-   ClientHelloInner.random. Instead, It MUST generate a fresh
+   ClientHelloInner.random. Instead, it MUST generate a fresh
    ClientHelloOuter.random using a secure random number generator. (See
    {{flow-client-reaction}}.)
 1. It SHOULD place the value of `ECHConfig.contents.public_name` in the
@@ -739,10 +739,10 @@ client's configuration or may require server input.
 
 By way of example, clients typically support a small number of application
 profiles. For instance, a browser might support HTTP with ALPN values
-["http/1.1", "h2"] and WebRTC media with ALPNs ["webrtc", "c-webrtc"]. Clients
-SHOULD pad this extension by rounding up to the total size of the longest ALPN
-extension across all application profiles. The target padding length of most
-ClientHello extensions can be computed in this way.
+\["http/1.1", "h2"\] and WebRTC media with ALPNs \["webrtc", "c-webrtc"\].
+Clients SHOULD pad this extension by rounding up to the total size of the
+longest ALPN extension across all application profiles. The target padding
+length of most ClientHello extensions can be computed in this way.
 
 In contrast, clients do not know the longest SNI value in the client-facing
 server's anonymity set without server input. Clients SHOULD use the ECHConfig's
@@ -910,7 +910,7 @@ ECH then authenticate the connection with the public name, as follows:
 In verifying the client-facing server certificate, the client MUST
 interpret the public name as a DNS-based reference identity
 {{!RFC6125}}. Clients that incorporate DNS names and IP addresses into
-the same syntax (e.g. {{Section 7.4 of ?RFC3986}} and {{WHATWG-IPV4}})
+the same syntax (e.g., {{Section 7.4 of ?RFC3986}} and {{WHATWG-IPV4}})
 MUST reject names that would be interpreted as IPv4 addresses.
 Clients that enforce this by checking ECHConfig.contents.public_name
 do not need to repeat the check when processing ECH rejection.
@@ -933,9 +933,9 @@ defined in {{Section 2.3.1 of !RFC5890}}, where:
 * all labels are at most 63 octets.
 
 Clients additionally SHOULD ignore the structure if the final LDH
-label either consists of all ASCII digits (i.e. '0' through '9') or is
+label either consists of all ASCII digits (i.e., '0' through '9') or is
 "0x" or "0X" followed by some, possibly empty, sequence of ASCII
-hexadecimal digits (i.e. '0' through '9', 'a' through 'f', and 'A'
+hexadecimal digits (i.e., '0' through '9', 'a' through 'f', and 'A'
 through 'F'). This avoids public_name values that may be interpreted
 as IPv4 literals.
 
@@ -1013,7 +1013,7 @@ Offering a GREASE extension is not considered offering an encrypted ClientHello
 for purposes of requirements in {{real-ech}}. In particular, the client
 MAY offer to resume sessions established without ECH.
 
-### Server Greasing
+### Server Greasing {#server-greasing}
 
 {{config-extensions-iana}} describes a set of Reserved extensions
 which will never be registered. These can be used by servers to
@@ -1021,7 +1021,7 @@ which will never be registered. These can be used by servers to
 {{?RFC8701}}. This helps ensure clients process ECH extensions
 correctly. When constructing ECH configurations, servers SHOULD
 randomly select from reserved values with the high-order bit
-clear. Correctly-implemented client will ignore those extensions.
+clear. Correctly-implemented clients will ignore those extensions.
 
 The reserved values with the high-order bit set are mandatory, as
 defined in {{config-extensions}}. Servers SHOULD randomly select from
@@ -1044,7 +1044,7 @@ message.  This can be accomplished in several ways, including:
 # Server Behavior {#server-behavior}
 
 As described in {{topologies}}, servers can play two roles, either as
-the client-facing server or as the back-end server.
+the client-facing server or as the backend server.
 Depending on the server role, the `ECHClientHello` will be different:
 
 * A client-facing server expects a `ECHClientHello.type` of `outer`, and
@@ -1582,7 +1582,7 @@ client previously connected to and which is within the same anonymity set.
 {{Section 4.2.2 of RFC8446}} defines a cookie value that servers may send in
 HelloRetryRequest for clients to echo in the second ClientHello. While ECH
 encrypts the cookie in the second ClientHelloInner, the backend server's
-HelloRetryRequest is unencrypted.This means differences in cookies between
+HelloRetryRequest is unencrypted. This means differences in cookies between
 backend servers, such as lengths or cleartext components, may leak information
 about the server identity.
 
@@ -1692,7 +1692,7 @@ do not noticeably vary to the attacker, i.e., they are not distinguishers:
 1. the length of messages; and
 1. the values of plaintext alert messages.
 
-This leaves a variety of practical differentiators out-of-scope. including,
+This leaves a variety of practical differentiators out-of-scope, including,
 though not limited to, the following:
 
 1. the value of the configuration identifier;
@@ -1965,10 +1965,10 @@ Extension Name:
 : Name of the ECHConfigExtension
 
 Recommended:
-: A "Y" or "N" value indicating if the extension is TLS WG recommends that the
-extension be supported. This column is assigned a value of "N" unless
-explicitly requested. Adding a value with a value of "Y" requires Standards
-Action {{RFC8126}}.
+: A "Y" or "N" value indicating if the TLS WG recommends that the extension
+be supported. This column is assigned a value of "N" unless explicitly
+requested. Adding a value with a value of "Y" requires Standards Action
+{{RFC8126}}.
 
 Reference:
 : The specification where the ECHConfigExtension is defined
@@ -1980,7 +1980,7 @@ Notes:
 New entries in the "ECHConfig Extension" registry are subject to the
 Specification Required registration policy ({{!RFC8126, Section
 4.6}}), with the policies described in {{!RFC8447, Section 17}}. IANA
-[shall add/has added] the following note to the TLS ECHConfig Extension
+has added the following note to the TLS ECHConfig Extension
 registry:
 
    Note:  The role of the designated expert is described in RFC 8447.
@@ -1988,7 +1988,7 @@ registry:
       publicly available.  It is sufficient to have an Internet-Draft
       (that is posted and never published as an RFC) or a document from
       another standards body, industry consortium, university site, etc.
-      The expert may provide more in depth reviews, but their approval
+      The expert may provide more in-depth reviews, but their approval
       should not be taken as an endorsement of the extension.
 
 This document defines several Reserved values for ECH configuration extensions
@@ -2047,91 +2047,3 @@ protection of the ECH key. Richard Barnes, Christian Huitema, Patrick McManus,
 Matthew Prince, Nick Sullivan, Martin Thomson, and David Benjamin also provided
 important ideas and contributions.
 
-# Change Log
-
-> **RFC Editor's Note:** Please remove this section prior to publication of a
-> final version of this document.
-
-Issue and pull request numbers are listed with a leading octothorp.
-
-## Since draft-ietf-tls-esni-16
-
-- Keep-alive
-
-## Since draft-ietf-tls-esni-15
-
-- Add CCS2022 reference and summary (#539)
-
-## Since draft-ietf-tls-esni-14
-
-- Keep-alive
-
-## Since draft-ietf-tls-esni-13
-
-- Editorial improvements
-
-## Since draft-ietf-tls-esni-12
-
-- Abort on duplicate OuterExtensions (#514)
-
-- Improve EncodedClientHelloInner definition (#503)
-
-- Clarify retry configuration usage (#498)
-
-- Expand on config_id generation implications (#491)
-
-- Server-side acceptance signal extension GREASE (#481)
-
-- Refactor overview, client implementation, and middlebox
-  sections (#480, #478, #475, #508)
-
-- Editorial iprovements (#485, #488, #490, #495, #496, #499, #500,
-  #501, #504, #505, #507, #510, #511)
-
-## Since draft-ietf-tls-esni-11
-
-- Move ClientHello padding to the encoding (#443)
-
-- Align codepoints (#464)
-
-- Relax OuterExtensions checks for alignment with RFC8446 (#467)
-
-- Clarify HRR acceptance and rejection logic (#470)
-
-- Editorial improvements (#468, #465, #462, #461)
-
-## Since draft-ietf-tls-esni-10
-
-- Make HRR confirmation and ECH acceptance explicit (#422, #423)
-
-- Relax computation of the acceptance signal (#420, #449)
-
-- Simplify ClientHelloOuterAAD generation (#438, #442)
-
-- Allow empty enc in ECHClientHello (#444)
-
-- Authenticate ECHClientHello extensions position in ClientHelloOuterAAD (#410)
-
-- Allow clients to send a dummy PSK and early_data in ClientHelloOuter when
-  applicable (#414, #415)
-
-- Compress ECHConfigContents (#409)
-
-- Validate ECHConfig.contents.public_name (#413, #456)
-
-- Validate ClientHelloInner contents (#411)
-
-- Note split-mode challenges for HRR (#418)
-
-- Editorial improvements (#428, #432, #439, #445, #458, #455)
-
-## Since draft-ietf-tls-esni-09
-
-- Finalize HPKE dependency (#390)
-
-- Move from client-computed to server-chosen, one-byte config
-  identifier (#376, #381)
-
-- Rename ECHConfigs to ECHConfigList (#391)
-
-- Clarify some security and privacy properties (#385, #383)
