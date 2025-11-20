@@ -117,7 +117,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD",
 "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this
 document are to be interpreted as described in BCP 14 {{RFC2119}} {{!RFC8174}}
 when, and only when, they appear in all capitals, as shown here. All TLS
-notation comes from {{RFC8446, Section 3}}.
+notation comes from {{Section 3 of RFC8446}}.
 
 # Overview
 
@@ -644,7 +644,7 @@ ClientHello, with the exception of the following rules:
 1. When the client offers the "early_data" extension in ClientHelloInner, it
    MUST also include the "early_data" extension in ClientHelloOuter. This
    allows servers that reject ECH and use ClientHelloOuter to safely ignore any
-   early data sent by the client per {{RFC8446, Section 4.2.10}}.
+   early data sent by the client per {{Section 4.2.10 of RFC8446}}.
 
 The client might duplicate non-sensitive extensions in both messages. However,
 implementations need to take care to ensure that sensitive extensions are not
@@ -714,7 +714,7 @@ ClientHelloOuter to make it appear to the network as if the extension were
 negotiated properly.
 
 The client generates the extension payload by constructing an `OfferedPsks`
-structure (see {{RFC8446, Section 4.2.11}}) as follows. For each PSK identity
+structure (see {{Section 4.2.11 of RFC8446}}) as follows. For each PSK identity
 advertised in the ClientHelloInner, the client generates a random PSK identity
 with the same length. It also generates a random, 32-bit, unsigned integer to
 use as the `obfuscated_ticket_age`. Likewise, for each inner PSK binder, the
@@ -1225,7 +1225,7 @@ The backend server embeds in ServerHello.random a string derived from the inner
 handshake. It begins by computing its ServerHello as usual, except the last 8
 bytes of ServerHello.random are set to zero. It then computes the transcript
 hash for ClientHelloInner up to and including the modified ServerHello, as
-described in {{RFC8446, Section 4.4.1}}. Let transcript_ech_conf denote the
+described in {{Section 4.4.1 of RFC8446}}. Let transcript_ech_conf denote the
 output. Finally, the backend server overwrites the last 8 bytes of the
 ServerHello.random with the following string:
 
@@ -1237,14 +1237,15 @@ ServerHello.random with the following string:
       8)
 ~~~
 
-where HKDF-Expand-Label is defined in {{RFC8446, Section 7.1}}, "0" indicates a
-string of Hash.length bytes set to zero, and Hash is the hash function used to
-compute the transcript hash. In DTLS, the modified version of HKDF-Expand-Label
-defined in {{RFC9147, Section 5.9}} is used instead.
+where HKDF-Expand-Label is defined in {{Section 7.1 of RFC8446}}, "0"
+indicates a string of Hash.length bytes set to zero, and Hash is the hash
+function used to compute the transcript hash. In DTLS, the modified version
+of HKDF-Expand-Label
+defined in {{Section 5.9 of RFC9147}} is used instead.
 
 The backend server MUST NOT perform this operation if it negotiated TLS 1.2 or
 below. Note that doing so would overwrite the downgrade signal for TLS 1.3 (see
-{{RFC8446, Section 4.1.3}}).
+{{Section 4.1.3 of RFC8446}}).
 
 ### Sending HelloRetryRequest {#backend-server-hrr}
 
@@ -1331,7 +1332,7 @@ when different endpoints might have different configurations.
 
 ### Middleboxes
 
-The requirements in {{RFC8446, Section 9.3}} which require proxies to
+The requirements in {{Section 9.3 of RFC8446}} which require proxies to
 act as conforming TLS client and server provide interoperability
 with TLS-terminating proxies even in cases where the server supports
 ECH but the proxy does not, as detailed below.
@@ -1618,7 +1619,7 @@ positive occurring for a given connection is only 1 in 2^64. This value is
 smaller than the probability of network connection failures in practice.
 
 Note that the same bytes of the ServerHello.random are used to implement
-downgrade protection for TLS 1.3 (see {{RFC8446, Section 4.1.3}}). These
+downgrade protection for TLS 1.3 (see {{Section 4.1.3 of RFC8446}}). These
 mechanisms do not interfere because the backend server only signals ECH
 acceptance in TLS 1.3 or higher.
 
@@ -1978,8 +1979,8 @@ Notes:
 {: spacing="compact"}
 
 New entries in the "ECHConfig Extension" registry are subject to the
-Specification Required registration policy ({{!RFC8126, Section
-4.6}}), with the policies described in {{!RFC8447, Section 17}}. IANA
+Specification Required registration policy ({{Section 4.6 of !RFC8126}}),
+with the policies described in {{Section 17 of !RFC8447}}. IANA
 [shall add/has added] the following note to the TLS ECHConfig Extension
 registry:
 
