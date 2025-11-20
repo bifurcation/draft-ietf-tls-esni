@@ -176,7 +176,7 @@ and how it relates to the client, client-facing server, and backend server.
 ## Encrypted ClientHello (ECH)
 
 A client-facing server enables ECH by publishing an ECH configuration, which
-is an encryption public key and associated metadata. Domains which wish to
+is an encryption public key and associated metadata. Domains that wish to
 use ECH must publish this configuration, using the key associated
 with the client-facing server. This document
 defines the ECH configuration's format, but delegates DNS publication details
@@ -415,7 +415,7 @@ The payload of the extension has the following structure:
 The outer extension uses the `outer` variant and the inner extension uses the
 `inner` variant. The inner extension has an empty payload, which is included
 because TLS servers are not allowed to provide extensions in ServerHello
-which were not included in ClientHello. The outer extension has the following
+that were not included in ClientHello. The outer extension has the following
 fields:
 
 config_id
@@ -493,7 +493,7 @@ be all zeroes of length `length_of_padding` (see {{padding}}).
 
 Repeating large extensions, such as "key_share" with post-quantum algorithms,
 between ClientHelloInner and ClientHelloOuter can lead to excessive size. To
-reduce the size impact, the client MAY substitute extensions which it knows
+reduce the size impact, the client MAY substitute extensions that it knows
 will be duplicated in ClientHelloOuter. It does so by removing and replacing
 extensions from EncodedClientHelloInner with a single "ech_outer_extensions"
 extension, defined as follows:
@@ -545,7 +545,7 @@ are true:
   do not occur in the same order.
 
 These requirements prevent an attacker from performing a packet amplification
-attack, by crafting a ClientHelloOuter which decompresses to a much larger
+attack, by crafting a ClientHelloOuter that decompresses to a much larger
 ClientHelloInner. This is discussed further in {{decompression-amp}}.
 
 Implementations SHOULD construct the ClientHelloInner in linear
@@ -1019,7 +1019,7 @@ MAY offer to resume sessions established without ECH.
 ### Server Greasing
 
 {{config-extensions-iana}} describes a set of Reserved extensions
-which will never be registered. These can be used by servers to
+that will never be registered. These can be used by servers to
 "grease" the contents of the ECH configuration, as inspired by
 {{?RFC8701}}. This helps ensure clients process ECH extensions
 correctly. When constructing ECH configurations, servers SHOULD
@@ -1057,15 +1057,15 @@ Depending on the server role, the `ECHClientHello` will be different:
 * A backend server expects an `ECHClientHello.type` of `inner`, and
   proceeds as described in {{backend-server}}.
 
-In Split Mode, a client-facing server which receives a `ClientHello`
+In Split Mode, a client-facing server that receives a `ClientHello`
 with `ECHClientHello.type` of `inner` MUST abort with an
 "illegal_parameter" alert. Similarly, in Split Mode, a backend server
-which receives a `ClientHello` with `ECHClientHello.type` of `outer`
+that receives a `ClientHello` with `ECHClientHello.type` of `outer`
 MUST abort with an "illegal_parameter" alert.
 
 In Shared Mode, a server plays both roles, first decrypting the
 `ClientHelloOuter` and then using the contents of the
-`ClientHelloInner`.  A Shared Mode server which receives a
+`ClientHelloInner`.  A Shared Mode server that receives a
 `ClientHello` with `ECHClientHello.type` of `inner` MUST abort with an
 "illegal_parameter" alert, because such a `ClientHello` should never
 be received directly from the network.
