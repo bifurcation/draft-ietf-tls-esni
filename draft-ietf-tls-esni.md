@@ -1692,7 +1692,7 @@ do not noticeably vary to the attacker, i.e., they are not distinguishers:
 1. the length of messages; and
 1. the values of plaintext alert messages.
 
-This leaves a variety of practical differentiators out-of-scope. including,
+This leaves a variety of practical differentiators out-of-scope, including,
 though not limited to, the following:
 
 1. the value of the configuration identifier;
