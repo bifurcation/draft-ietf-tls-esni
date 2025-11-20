@@ -52,7 +52,7 @@ informative:
     title: "A Symbolic Analysis of Privacy for TLS 1.3 with Encrypted Client Hello"
     target: https://www.cs.ox.ac.uk/people/vincent.cheval/publis/BCW-ccs22.pdf
     date: November 2022
-    authors:
+    author:
       -
         ins: K. Bhargavan
         org: Inria
@@ -739,10 +739,10 @@ client's configuration or may require server input.
 
 By way of example, clients typically support a small number of application
 profiles. For instance, a browser might support HTTP with ALPN values
-["http/1.1", "h2"] and WebRTC media with ALPNs ["webrtc", "c-webrtc"]. Clients
-SHOULD pad this extension by rounding up to the total size of the longest ALPN
-extension across all application profiles. The target padding length of most
-ClientHello extensions can be computed in this way.
+\["http/1.1", "h2"\] and WebRTC media with ALPNs \["webrtc", "c-webrtc"\].
+Clients SHOULD pad this extension by rounding up to the total size of the
+longest ALPN extension across all application profiles. The target padding
+length of most ClientHello extensions can be computed in this way.
 
 In contrast, clients do not know the longest SNI value in the client-facing
 server's anonymity set without server input. Clients SHOULD use the ECHConfig's
@@ -1013,7 +1013,7 @@ Offering a GREASE extension is not considered offering an encrypted ClientHello
 for purposes of requirements in {{real-ech}}. In particular, the client
 MAY offer to resume sessions established without ECH.
 
-### Server Greasing
+### Server Greasing {#server-greasing}
 
 {{config-extensions-iana}} describes a set of Reserved extensions
 which will never be registered. These can be used by servers to
@@ -1980,7 +1980,7 @@ Notes:
 New entries in the "ECHConfig Extension" registry are subject to the
 Specification Required registration policy ({{!RFC8126, Section
 4.6}}), with the policies described in {{!RFC8447, Section 17}}. IANA
-[shall add/has added] the following note to the TLS ECHConfig Extension
+\[shall add/has added\] the following note to the TLS ECHConfig Extension
 registry:
 
    Note:  The role of the designated expert is described in RFC 8447.
