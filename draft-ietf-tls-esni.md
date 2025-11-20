@@ -1405,7 +1405,7 @@ channel is out of scope for this document.
 1. The attacker cannot correlate messages between client and client-facing
 server with messages between client-facing and backend server. Such correlation
 could allow an attacker to link information unique to a backend server, such as
-their server name or IP address, with a client's encrypted ClientHelloInner.
+its server name or IP address, with a client's encrypted ClientHelloInner.
 Correlation could occur through timing analysis of messages across the
 client-facing server, or via examining the contents of messages sent between
 client-facing and backend servers. The exact mechanism for preventing this sort
