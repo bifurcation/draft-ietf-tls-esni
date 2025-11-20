@@ -223,7 +223,7 @@ The ECH configuration is defined by the following `ECHConfig` structure.
     uint16 HpkeKemId;              // Defined in RFC9180
     uint16 HpkeKdfId;              // Defined in RFC9180
     uint16 HpkeAeadId;             // Defined in RFC9180
-    uint16 ECHConfigExtensionType; // Defined in Section 11.3
+    uint16 ECHConfigExtensionType;
 
     struct {
         HpkeKdfId kdf_id;
@@ -933,9 +933,9 @@ defined in {{Section 2.3.1 of !RFC5890}}, where:
 * all labels are at most 63 octets.
 
 Clients additionally SHOULD ignore the structure if the final LDH
-label either consists of all ASCII digits (i.e. '0' through '9') or is
+label either consists of all ASCII digits (i.e., '0' through '9') or is
 "0x" or "0X" followed by some, possibly empty, sequence of ASCII
-hexadecimal digits (i.e. '0' through '9', 'a' through 'f', and 'A'
+hexadecimal digits (i.e., '0' through '9', 'a' through 'f', and 'A'
 through 'F'). This avoids public_name values that may be interpreted
 as IPv4 literals.
 
