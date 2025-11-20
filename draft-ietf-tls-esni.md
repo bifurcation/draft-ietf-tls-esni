@@ -160,7 +160,7 @@ Client <----------------------------->|                     |
 
 In Split Mode, the provider is not the origin server for private domains.
 Rather, the DNS records for private domains point to the provider, and the
-provider's server relays the connection back to the origin server, who
+provider's server relays the connection back to the origin server, which
 terminates the TLS connection with the client. Importantly, the service provider
 does not have access to the plaintext of the connection beyond the unencrypted
 portions of the handshake.
@@ -626,7 +626,7 @@ ClientHello, with the exception of the following rules:
    compatibility mode is not used in DTLS 1.3, but following this rule will
    produce the correct results for both TLS 1.3 and DTLS 1.3.
 1. It MAY copy any other field from the ClientHelloInner except
-   ClientHelloInner.random. Instead, It MUST generate a fresh
+   ClientHelloInner.random. Instead, it MUST generate a fresh
    ClientHelloOuter.random using a secure random number generator. (See
    {{flow-client-reaction}}.)
 1. It SHOULD place the value of `ECHConfig.contents.public_name` in the
@@ -1021,7 +1021,7 @@ which will never be registered. These can be used by servers to
 {{?RFC8701}}. This helps ensure clients process ECH extensions
 correctly. When constructing ECH configurations, servers SHOULD
 randomly select from reserved values with the high-order bit
-clear. Correctly-implemented client will ignore those extensions.
+clear. Correctly-implemented clients will ignore those extensions.
 
 The reserved values with the high-order bit set are mandatory, as
 defined in {{config-extensions}}. Servers SHOULD randomly select from
@@ -1044,7 +1044,7 @@ message.  This can be accomplished in several ways, including:
 # Server Behavior {#server-behavior}
 
 As described in {{topologies}}, servers can play two roles, either as
-the client-facing server or as the back-end server.
+the client-facing server or as the backend server.
 Depending on the server role, the `ECHClientHello` will be different:
 
 * A client-facing server expects a `ECHClientHello.type` of `outer`, and
@@ -1583,7 +1583,7 @@ client previously connected to and which is within the same anonymity set.
 {{Section 4.2.2 of RFC8446}} defines a cookie value that servers may send in
 HelloRetryRequest for clients to echo in the second ClientHello. While ECH
 encrypts the cookie in the second ClientHelloInner, the backend server's
-HelloRetryRequest is unencrypted.This means differences in cookies between
+HelloRetryRequest is unencrypted. This means differences in cookies between
 backend servers, such as lengths or cleartext components, may leak information
 about the server identity.
 
@@ -1693,7 +1693,7 @@ do not noticeably vary to the attacker, i.e., they are not distinguishers:
 1. the length of messages; and
 1. the values of plaintext alert messages.
 
-This leaves a variety of practical differentiators out-of-scope. including,
+This leaves a variety of practical differentiators out-of-scope, including,
 though not limited to, the following:
 
 1. the value of the configuration identifier;
@@ -1966,9 +1966,9 @@ Extension Name:
 : Name of the ECHConfigExtension
 
 Recommended:
-: A "Y" or "N" value indicating if the extension is TLS WG recommends that the
+: A "Y" or "N" value indicating whether the TLS WG recommends that the
 extension be supported. This column is assigned a value of "N" unless
-explicitly requested. Adding a value with a value of "Y" requires Standards
+explicitly requested. Adding a value of "Y" requires Standards
 Action {{RFC8126}}.
 
 Reference:
@@ -2086,7 +2086,7 @@ Issue and pull request numbers are listed with a leading octothorp.
 - Refactor overview, client implementation, and middlebox
   sections (#480, #478, #475, #508)
 
-- Editorial iprovements (#485, #488, #490, #495, #496, #499, #500,
+- Editorial improvements (#485, #488, #490, #495, #496, #499, #500,
   #501, #504, #505, #507, #510, #511)
 
 ## Since draft-ietf-tls-esni-11
