@@ -698,8 +698,8 @@ Finally, the client replaces `payload` with `final_payload` to obtain
 ClientHelloOuter. The two values have the same length, so it is not necessary
 to recompute length prefixes in the serialized structure.
 
-Note this construction requires the "encrypted_client_hello" be computed after
-all other extensions. This is possible because the ClientHelloOuter's
+Note that this construction requires the "encrypted_client_hello" be computed
+after all other extensions. This is possible because the ClientHelloOuter's
 "pre_shared_key" extension is either omitted, or uses a random binder
 ({{grease-psk}}).
 
@@ -732,7 +732,7 @@ client MUST abort the handshake with an "illegal_parameter" alert.
 
 If the ClientHelloInner is encrypted without padding, then the length of
 the `ClientHelloOuter.payload` can leak information about `ClientHelloInner`.
-In order to prevent this the `EncodedClientHelloInner` structure
+In order to prevent this, the `EncodedClientHelloInner` structure
 has a padding field. This section describes a deterministic mechanism for
 computing the required amount of padding based on the following
 observation: individual extensions can reveal sensitive information through
@@ -1335,7 +1335,7 @@ when different endpoints might have different configurations.
 
 ### Middleboxes
 
-The requirements in {{Section 9.3 of RFC8446}} which require proxies to
+The requirements in {{Section 9.3 of RFC8446}} that require proxies to
 act as conforming TLS client and server provide interoperability
 with TLS-terminating proxies even in cases where the server supports
 ECH but the proxy does not, as detailed below.
@@ -1409,7 +1409,7 @@ channel is out of scope for this document.
 1. The attacker cannot correlate messages between client and client-facing
 server with messages between client-facing and backend server. Such correlation
 could allow an attacker to link information unique to a backend server, such as
-their server name or IP address, with a client's encrypted ClientHelloInner.
+its server name or IP address, with a client's encrypted ClientHelloInner.
 Correlation could occur through timing analysis of messages across the
 client-facing server, or via examining the contents of messages sent between
 client-facing and backend servers. The exact mechanism for preventing this sort
@@ -1442,7 +1442,7 @@ This also means public information in a TLS handshake should be
 consistent across server names. For example, if a client-facing server
 services many backend origin server names, only one of which supports some
 cipher suite, it may be possible to identify that server name based on the
-contents of unencrypted handshake message. Similarly, if a backend
+contents of an unencrypted handshake message. Similarly, if a backend
 origin reuses KeyShare values, then that provides a unique identifier
 for that server.
 
@@ -1458,7 +1458,7 @@ requirements of {{?RFC8744}}. See {{dont-stick-out}} for details.
 
 ECH supports delivery of configurations through the DNS using SVCB or HTTPS
 records, without requiring any verifiable authenticity or provenance
-information {{ECH-IN-DNS}}. This means that any attacker which can inject
+information {{ECH-IN-DNS}}. This means that any attacker that can inject
 DNS responses or poison DNS caches, which is a common scenario in
 client access networks, can supply clients with fake ECH configurations (so
 that the client encrypts data to them) or strip the ECH configurations from
@@ -1480,10 +1480,10 @@ less useful without encryption of DNS queries in transit.
 
 A malicious client-facing server could distribute unique, per-client ECHConfig
 structures as a way of tracking clients across subsequent connections. On-path
-adversaries which know about these unique keys could also track clients in this
+adversaries that know about these unique keys could also track clients in this
 way by observing TLS connection attempts.
 
-The cost of this type of attack scales linearly with the desired number of
+The cost of this type of attack scales linearly with the number of
 target clients. Moreover, DNS caching behavior makes targeting individual users
 for extended periods of time, e.g., using per-client ECHConfig structures
 delivered via HTTPS RRs with high TTLs, challenging. Clients can help mitigate
@@ -1773,7 +1773,7 @@ the attacker replied with a Certificate for "test.com". If the client produces a
 verification failure alert because of the mismatch faster than it would due to
 the Certificate signature validation, information about the name leaks. Note
 that the attacker can also withhold the CertificateVerify message. In that
-scenario, a client which first verifies the Certificate would then respond
+scenario, a client that first verifies the Certificate would then respond
 similarly and leak the same information.
 
 ~~~
