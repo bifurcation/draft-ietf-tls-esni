@@ -626,7 +626,7 @@ ClientHello, with the exception of the following rules:
    compatibility mode is not used in DTLS 1.3, but following this rule will
    produce the correct results for both TLS 1.3 and DTLS 1.3.
 1. It MAY copy any other field from the ClientHelloInner except
-   ClientHelloInner.random. Instead, It MUST generate a fresh
+   ClientHelloInner.random. Instead, it MUST generate a fresh
    ClientHelloOuter.random using a secure random number generator. (See
    {{flow-client-reaction}}.)
 1. It SHOULD place the value of `ECHConfig.contents.public_name` in the
@@ -1965,10 +1965,10 @@ Extension Name:
 : Name of the ECHConfigExtension
 
 Recommended:
-: A "Y" or "N" value indicating if the extension is TLS WG recommends that the
-extension be supported. This column is assigned a value of "N" unless
-explicitly requested. Adding a value with a value of "Y" requires Standards
-Action {{RFC8126}}.
+: A "Y" or "N" value indicating if the TLS WG recommends that the extension
+be supported. This column is assigned a value of "N" unless explicitly
+requested. Adding a value with a value of "Y" requires Standards Action
+{{RFC8126}}.
 
 Reference:
 : The specification where the ECHConfigExtension is defined
@@ -1988,7 +1988,7 @@ registry:
       publicly available.  It is sufficient to have an Internet-Draft
       (that is posted and never published as an RFC) or a document from
       another standards body, industry consortium, university site, etc.
-      The expert may provide more in depth reviews, but their approval
+      The expert may provide more in-depth reviews, but their approval
       should not be taken as an endorsement of the extension.
 
 This document defines several Reserved values for ECH configuration extensions
